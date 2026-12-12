@@ -1,0 +1,17 @@
+# Python 3.10. PyTorch CUDA wheels are installed by scripts/setup_env.sh first.
+torch==2.6.0
+torchvision==0.21.0
+diffusers==0.32.2
+transformers==4.45.2
+tokenizers==0.20.3
+peft==0.14.0
+accelerate==1.10.1
+huggingface-hub==0.36.2
+safetensors==0.5.3
+webdataset==0.2.111
+braceexpand==0.1.7
+numpy==1.26.4
+Pillow==10.4.0
+packaging==25.0
+tqdm==4.67.1
+wandb==0.19.11

@@ -1,0 +1,11 @@
+# ImageReward 1.5 requires timm==0.6.13; keep a compatible OpenCLIP version.
+image-reward==1.5
+timm==0.6.13
+open-clip-torch==2.16.2
+hpsv2==1.2.0
+protobuf==3.20.3
+scipy==1.11.4
+requests==2.32.5
+ftfy==6.3.1
+sentencepiece==0.2.0
+git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
