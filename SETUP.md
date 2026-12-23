@@ -35,6 +35,7 @@ Linux/Python 3.10 대상으로 전체 의존성을 해결한 `requirements-lock.
 `setup_env.sh` 마지막 단계는 `pip check`와 import/CUDA 확인입니다. 모델을 내려받거나 학습하지 않습니다.
 학습은 기본적으로 W&B를 사용하지 않습니다. 필요할 때만 `--report_to wandb`를 전달하고
 본인의 `WANDB_PROJECT`, `WANDB_ENTITY`, 인증을 설정하세요.
+W&B 패키지는 기본 설치에 포함하지 않습니다. 사용할 때만 `pip install -r requirements-optional.txt`로 설치하세요.
 
 ### 기본 모델 준비
 
