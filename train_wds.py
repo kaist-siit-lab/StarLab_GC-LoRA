@@ -10,6 +10,25 @@ import os
 from pathlib import Path
 
 
+HELP = {
+    "model_id": "Hugging Face id or local path of the base SD1.5 model",
+    "output_dir": "Directory for checkpoints",
+    "max_train_steps": "Number of successful optimizer updates (default 75000)",
+    "checkpointing_steps": "Save a checkpoint every N updates",
+    "batch_size": "Micro-batch size per GPU",
+    "gradient_accumulation_steps": "Micro-batches accumulated per optimizer update",
+    "lora_rank": "LoRA rank",
+    "lora_alpha": "LoRA scaling factor, not the SG alpha",
+    "embedding_dim": "Embedding size of each of beta and alpha (cond_proj input is twice this)",
+    "patch_size": "Latent patch size for aux replacement",
+    "learning_rate": "Learning rate of LoRA and cond_proj",
+    "min_beta": "Lower bound of beta, sampled from [min_beta, 1)",
+    "min_alpha": "Lower bound of SG alpha, sampled from [min_alpha, 1)",
+    "replace_ratio": "Probability of replacing each 2x2 latent patch with the predicted x0",
+    "ema_decay": "EMA decay of LoRA and cond_proj",
+}
+
+
 def parse_args():
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--config", default="configs/train_lora.json")
@@ -20,14 +39,14 @@ def parse_args():
                         help="Quoted brace/glob pattern; separate shard sets with ::")
     parser.add_argument("--resume_from_checkpoint")
     for name in ["model_id", "revision", "unet_source", "unet_subfolder", "output_dir"]:
-        parser.add_argument("--" + name)
+        parser.add_argument("--" + name, help=HELP.get(name))
     for name in ["max_train_steps", "checkpointing_steps", "resolution", "batch_size",
                  "gradient_accumulation_steps", "lr_warmup_steps", "lora_rank", "lora_alpha",
                  "embedding_dim", "patch_size", "num_workers", "seed"]:
-        parser.add_argument("--" + name, type=int)
+        parser.add_argument("--" + name, type=int, help=HELP.get(name))
     for name in ["learning_rate", "lora_dropout", "min_beta", "min_alpha", "replace_ratio", "ema_decay"]:
         aliases = ["--" + name, "--mixup_ratio"] if name == "replace_ratio" else ["--" + name]
-        parser.add_argument(*aliases, dest=name, type=float)
+        parser.add_argument(*aliases, dest=name, type=float, help=HELP.get(name))
     parser.add_argument("--mixed_precision", choices=["no", "fp16", "bf16"])
     parser.add_argument("--report_to", choices=["none", "wandb"])
     parser.add_argument("--gradient_checkpointing", action=argparse.BooleanOptionalAction)
