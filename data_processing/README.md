@@ -16,6 +16,12 @@ export TRAIN_SHARDS='/absolute/path/data/laion_30m_wds/*.tar'
 bash train.sh
 ```
 
+이미지 다운로드 병렬도는 환경변수로 조절합니다. 기본값은 `PROCESSES=16`, `THREADS=64`입니다.
+
+```bash
+PROCESSES=8 THREADS=32 bash data_processing/download_images.sh
+```
+
 샘플은 `<key>.jpg`(또는 png/jpeg)와 `<key>.json`으로 구성합니다.
 JSON에는 비어 있지 않은 `caption` 문자열이 필요합니다. image와 JSON의 key가 같아야 합니다.
 이미지 모드는 학습 시 RGB로 변환합니다.
