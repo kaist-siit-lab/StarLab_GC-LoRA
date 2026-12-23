@@ -12,6 +12,7 @@ import torch
 
 
 def guidance_scale_embedding(w, embedding_dim=512):
+    """Sinusoidal embedding of guidance values w (scaled by 1000), shape (B, embedding_dim)."""
     if embedding_dim < 4 or embedding_dim % 2:
         raise ValueError("embedding_dim must be even and >= 4")
     w = w.float() * 1000.0
@@ -23,6 +24,7 @@ def guidance_scale_embedding(w, embedding_dim=512):
 
 
 def dual_condition(beta, alpha, embedding_dim=512):
+    """Concatenate embeddings of 1/beta - 1 and 1/alpha - 1 into a (B, 2 * embedding_dim) condition."""
     if torch.any(beta <= 0) or torch.any(alpha <= 0):
         raise ValueError("beta and alpha must be positive")
     return torch.cat([guidance_scale_embedding(beta.reciprocal() - 1, embedding_dim),
@@ -49,6 +51,7 @@ def replace_patches(latents, predicted_x0, patch_size=2, replace_ratio=0.2):
 
 
 def predict_x0(noisy_latents, noise_prediction, timesteps, scheduler):
+    """Recover x0 from noisy latents and a noise prediction using the scheduler's alphas_cumprod."""
     cumulative = scheduler.alphas_cumprod.to(noisy_latents.device, dtype=torch.float32)
     a = cumulative[timesteps].reshape(-1, 1, 1, 1)
     return (noisy_latents.float() - (1 - a).sqrt() * noise_prediction.float()) / a.sqrt()
@@ -119,6 +122,7 @@ class TrainableEMA:
 
 
 def load_prompts(path):
+    """Load non-empty prompts from a .txt file, a .jsonl file (caption field) or a trusted .pkl file."""
     path = Path(path)
     if path.suffix == ".pkl":
         # Only load trusted caption files (the bundled COCO file is from DMD2).
