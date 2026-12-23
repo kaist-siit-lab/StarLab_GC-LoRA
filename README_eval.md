@@ -1,5 +1,7 @@
 # Evaluation — beta + alpha SG LoRA
 
+[English](README_eval_en.md)
+
 두 평가 트랙(COCO-30k, PickAPic)을 사용합니다. 기본 checkpoint는 **실제 75,000 updates**를 끝낸
 `checkpoint-75000/ema_lora`입니다. `eval.sh`는 `training_state.json`의 step도 확인합니다.
 
