@@ -11,7 +11,8 @@ from pathlib import Path
 import torch
 
 
-def guidance_scale_embedding(w, embedding_dim=512):
+def guidance_scale_embedding(w: torch.Tensor, embedding_dim: int = 512) -> torch.Tensor:
+    """Sinusoidal embedding of guidance values w (scaled by 1000), shape (B, embedding_dim)."""
     if embedding_dim < 4 or embedding_dim % 2:
         raise ValueError("embedding_dim must be even and >= 4")
     w = w.float() * 1000.0
@@ -22,14 +23,16 @@ def guidance_scale_embedding(w, embedding_dim=512):
     return torch.cat([phases.sin(), phases.cos()], dim=1)
 
 
-def dual_condition(beta, alpha, embedding_dim=512):
+def dual_condition(beta: torch.Tensor, alpha: torch.Tensor, embedding_dim: int = 512) -> torch.Tensor:
+    """Concatenate embeddings of 1/beta - 1 and 1/alpha - 1 into a (B, 2 * embedding_dim) condition."""
     if torch.any(beta <= 0) or torch.any(alpha <= 0):
         raise ValueError("beta and alpha must be positive")
     return torch.cat([guidance_scale_embedding(beta.reciprocal() - 1, embedding_dim),
                       guidance_scale_embedding(alpha.reciprocal() - 1, embedding_dim)], dim=1)
 
 
-def replace_patches(latents, predicted_x0, patch_size=2, replace_ratio=0.2):
+def replace_patches(latents: torch.Tensor, predicted_x0: torch.Tensor, patch_size: int = 2,
+                    replace_ratio: float = 0.2) -> tuple[torch.Tensor, torch.Tensor]:
     """Replace each latent patch with probability p; no pixel/latent averaging.
 
     p=0.2 means an EXPECTED 20% of spatial patches, independently per image.
@@ -48,14 +51,16 @@ def replace_patches(latents, predicted_x0, patch_size=2, replace_ratio=0.2):
     return torch.where(mask, predicted_x0.to(latents.dtype), latents), mask
 
 
-def predict_x0(noisy_latents, noise_prediction, timesteps, scheduler):
+def predict_x0(noisy_latents: torch.Tensor, noise_prediction: torch.Tensor,
+               timesteps: torch.Tensor, scheduler) -> torch.Tensor:
+    """Recover x0 from noisy latents and a noise prediction using the scheduler's alphas_cumprod."""
     cumulative = scheduler.alphas_cumprod.to(noisy_latents.device, dtype=torch.float32)
     a = cumulative[timesteps].reshape(-1, 1, 1, 1)
     return (noisy_latents.float() - (1 - a).sqrt() * noise_prediction.float()) / a.sqrt()
 
 
-def build_unet(model_id, embedding_dim=512, revision=None,
-               unet_source=None, unet_subfolder=None):
+def build_unet(model_id: str, embedding_dim: int = 512, revision: str | None = None,
+               unet_source: str | None = None, unet_subfolder: str | None = None):
     """Stock SD1.5 by default; optionally preserve a GFT UNet's first 512 cols."""
     from diffusers import UNet2DConditionModel
     source = unet_source or model_id
@@ -118,7 +123,8 @@ class TrainableEMA:
                     parameters[n].copy_(value)
 
 
-def load_prompts(path):
+def load_prompts(path: str | Path) -> list[str]:
+    """Load non-empty prompts from a .txt file, a .jsonl file (caption field) or a trusted .pkl file."""
     path = Path(path)
     if path.suffix == ".pkl":
         # Only load trusted caption files (the bundled COCO file is from DMD2).
