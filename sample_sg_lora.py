@@ -8,7 +8,8 @@ from pathlib import Path
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--adapter_path", required=True)
-    p.add_argument("--anno_path", required=True)
+    p.add_argument("--anno_path")
+    p.add_argument("--prompt", help="Generate one prompt instead of --anno_path")
     p.add_argument("--output_dir", required=True)
     p.add_argument("--guidance_scale", type=float, default=7.5, help="CFG scale; beta = 1 / cfg")
     p.add_argument("--alpha", type=float, default=0.5, help="Training alpha itself, NOT 1/alpha-1")
@@ -21,7 +22,10 @@ def parse_args():
     p.add_argument("--resume_samples", action="store_true")
     p.add_argument("--model_id", help="Relocated copy of the SAME frozen SD1.5 base")
     p.add_argument("--unet_source", help="Relocated copy of the SAME optional GFT base")
-    return p.parse_args()
+    args = p.parse_args()
+    if not (args.prompt or args.anno_path):
+        p.error("Pass --prompt or --anno_path")
+    return args
 
 
 def main():
@@ -41,7 +45,7 @@ def main():
         raise ValueError("cfg is outside the trained beta range")
     if min(args.batch_size, args.num_samples, args.num_inference_steps) < 1:
         raise ValueError("batch_size, num_samples and num_inference_steps must be positive")
-    prompts = load_prompts(args.anno_path)[:args.num_samples]
+    prompts = [args.prompt] if args.prompt else load_prompts(args.anno_path)[:args.num_samples]
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     samples = out / "samples"

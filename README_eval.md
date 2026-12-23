@@ -44,6 +44,10 @@ python sample_sg_lora.py \
   --adapter_path workdir/your-run/checkpoint-50000/ema_lora \
   --anno_path pickapic_test_unique_prompts.txt --num_samples 499 \
   --guidance_scale 7.5 --alpha 0.5 --output_dir results/custom
+
+# 프롬프트 하나만 생성
+python sample_sg_lora.py --adapter_path workdir/your-run/checkpoint-75000/ema_lora \
+  --prompt "a photo of a cat" --alpha 0.5 --output_dir results/one
 ```
 
 ## 필요한 평가 데이터/모델
