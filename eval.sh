@@ -12,6 +12,7 @@ ALPHAS="${ALPHAS:-0.8 0.5 0.25}"
 SAMPLE_BATCH="${SAMPLE_BATCH:-8}"
 METRIC_BATCH="${METRIC_BATCH:-16}"
 COCO_REF="${COCO_REF:-coco/val2014}"
+REQUIRED_STEP="${REQUIRED_STEP:-75000}"
 case "${TRACK}" in all|coco|pickapic) ;; *) echo "Invalid TRACK: ${TRACK}" >&2; exit 1 ;; esac
 "${PYTHON_BIN}" - "${CHECKPOINT}" "${ADAPTER_TYPE}" <<'PY'
 import json, sys
