@@ -1,4 +1,6 @@
 """Prompt loading and result summary checks. No model, network or GPU."""
+import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,6 +17,15 @@ class PromptTests(unittest.TestCase):
             path = Path(tmp) / "prompts.txt"
             path.write_text("a\n\nb\n")
             self.assertEqual(load_prompts(path), ["a", "b"])
+
+    def test_summarize_results_writes_csv(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / "cfg7.5-alpha0.5" / "pickapic"
+            run.mkdir(parents=True)
+            (run / "metrics.json").write_text(json.dumps({"pick": 1.0}))
+            subprocess.run([sys.executable, str(ROOT / "scripts/summarize_results.py"), tmp],
+                           check=True, stdout=subprocess.DEVNULL)
+            self.assertTrue((Path(tmp) / "summary.csv").is_file())
 
 
 if __name__ == "__main__":
