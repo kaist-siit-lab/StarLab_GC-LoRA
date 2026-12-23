@@ -21,6 +21,10 @@ def main():
     print("CUDA:", torch.cuda.is_available(), "GPU count:", torch.cuda.device_count())
     if not torch.cuda.is_available():
         raise SystemExit("Imports passed, but training requires a CUDA-enabled PyTorch and NVIDIA driver")
+    for i in range(torch.cuda.device_count()):
+        p = torch.cuda.get_device_properties(i)
+        print(f"GPU {i}: {p.name}, {p.total_memory / 2**30:.1f} GiB")
+    print("bf16 supported:", torch.cuda.is_bf16_supported())
 
 
 if __name__ == "__main__":
