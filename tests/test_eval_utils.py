@@ -12,6 +12,10 @@ class EvalUtilTests(unittest.TestCase):
     def test_crop256_shape(self):
         self.assertEqual(crop256(np.zeros((300, 500, 3), np.uint8)).shape, (256, 256, 3))
 
+    def test_batches(self):
+        sizes = [len(p) for p, _ in batches(list(range(5)), list("abcde"), 2)]
+        self.assertEqual(sizes, [2, 2, 1])
+
 
 if __name__ == "__main__":
     unittest.main()
