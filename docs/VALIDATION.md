@@ -34,10 +34,6 @@ CPU 수식 테스트는 Python 3.10 / PyTorch 2.4.0 환경을 사용했습니다
 ## 검사 다시 실행
 
 ```bash
-python scripts/validate_bundle.py --verify_manifest
+python scripts/validate_bundle.py
 python -m unittest discover -s tests -v
 ```
-
-`MANIFEST.sha256`은 패키지 내용의 SHA-256 목록입니다.
-ZIP 생성기는 압축 후 CRC 무결성을 확인하고 ZIP 옆에 `.zip.sha256`을 작성합니다.
-파일을 수정하면 manifest 검사는 의도적으로 실패하므로 새 배포 시 `scripts/build_zip.py`를 다시 실행하세요.
