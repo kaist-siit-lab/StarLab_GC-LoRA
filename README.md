@@ -1,5 +1,7 @@
 # GC-LoRA: SD1.5 beta + alpha Guidance LoRA
 
+[English](README_en.md)
+
 SD1.5 UNet에 **LoRA(rank 128)**와 **학습 가능한 dual-guidance projection**을 붙여
 GFT(beta)와 self-guidance(alpha)를 함께 학습하는 코드입니다.
 
