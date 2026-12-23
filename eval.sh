@@ -14,7 +14,7 @@ METRIC_BATCH="${METRIC_BATCH:-16}"
 COCO_REF="${COCO_REF:-coco/val2014}"
 REQUIRED_STEP="${REQUIRED_STEP:-75000}"
 case "${TRACK}" in all|coco|pickapic) ;; *) echo "Invalid TRACK: ${TRACK}" >&2; exit 1 ;; esac
-"${PYTHON_BIN}" - "${CHECKPOINT}" "${ADAPTER_TYPE}" <<'PY'
+"${PYTHON_BIN}" - "${CHECKPOINT}" "${ADAPTER_TYPE}" "${REQUIRED_STEP}" <<'PY'
 import json, sys
 from pathlib import Path
 checkpoint = Path(sys.argv[1])
