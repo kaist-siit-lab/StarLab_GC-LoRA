@@ -34,7 +34,9 @@ def parse_args():
     pre.add_argument("--config", default="configs/train_lora.json")
     known, _ = pre.parse_known_args()
     defaults = json.loads(Path(known.config).read_text())
-    parser = argparse.ArgumentParser(parents=[pre], description=__doc__)
+    parser = argparse.ArgumentParser(
+        parents=[pre], description=__doc__,
+        epilog="SG alpha, lora_alpha and the scheduler's alpha_bar are three different values.")
     parser.add_argument("--train_shards_path_or_url", required=True,
                         help="Quoted brace/glob pattern; separate shard sets with ::")
     parser.add_argument("--resume_from_checkpoint")
