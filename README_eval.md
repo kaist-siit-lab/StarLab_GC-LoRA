@@ -75,7 +75,7 @@ CFG 7.5로 생성해 `000000.png` 형식과 `prompts.json`으로 해당 폴더�
 라이브러리 버전과 생성 seed 정책이 정리되어 있으므로 과거 실행과 비트 단위 동일 결과를 주장하지 않습니다.
 
 결과는 `results/.../cfg7.5-alpha0.5/{coco,pickapic}/metrics.json`에 저장합니다.
-전체 실행 후 `summary.csv`를 작성합니다. 빠진 지표는 0으로 채우지 않습니다.
+전체 실행 후 `summary.csv`와 같은 내용의 Markdown 표 `summary.md`를 작성합니다. 빠진 지표는 0으로 채우지 않습니다.
 이미지는 `samples/000000.png` 형식이며, 생성 조건과 prompt 목록은 `generation.json`에 저장합니다.
 `--resume_samples`는 모델 가중치 해시와 생성 설정이 같을 때만 누락된 이미지를 이어서 생성합니다.
 
