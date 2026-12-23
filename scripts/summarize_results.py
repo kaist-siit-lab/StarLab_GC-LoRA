@@ -22,6 +22,9 @@ def main():
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
         writer.writerows(rows)
+    lines = ["| " + " | ".join(columns) + " |", "|" + "---|" * len(columns)]
+    lines += ["| " + " | ".join(str(r.get(c, "")) for c in columns) + " |" for r in rows]
+    (root / "summary.md").write_text("\n".join(lines) + "\n")
     print(root / "summary.csv")
 
 
