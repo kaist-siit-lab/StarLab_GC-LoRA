@@ -28,6 +28,7 @@ bash eval.sh
 
 설치·데이터·학습·재개는 [SETUP.md](SETUP.md), 평가는 [README_eval.md](README_eval.md)를 읽으세요.
 코드 검사 범위는 [docs/VALIDATION.md](docs/VALIDATION.md)에 기록되어 있습니다.
+학습 목적 함수의 수식 설명은 [docs/METHOD.md](docs/METHOD.md)에 있습니다.
 
 ## 구성
 
