@@ -9,6 +9,6 @@ BATCH_SIZE="${BATCH_SIZE:-4}"
 GRAD_ACCUM="${GRAD_ACCUM:-8}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 "${PYTHON_BIN}" -m torch.distributed.run --standalone --nnodes=1 --nproc_per_node="${NPROC_PER_NODE}" \
-  train_wds.py --config configs/train_lora.json \
+  train_wds.py --config "${CONFIG:-configs/train_lora.json}" \
   --train_shards_path_or_url "${TRAIN_SHARDS}" \
   --batch_size "${BATCH_SIZE}" --gradient_accumulation_steps "${GRAD_ACCUM}" "$@"
