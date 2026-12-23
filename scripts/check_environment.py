@@ -24,6 +24,7 @@ def main():
     for i in range(torch.cuda.device_count()):
         p = torch.cuda.get_device_properties(i)
         print(f"GPU {i}: {p.name}, {p.total_memory / 2**30:.1f} GiB")
+    print("bf16 supported:", torch.cuda.is_bf16_supported())
 
 
 if __name__ == "__main__":
