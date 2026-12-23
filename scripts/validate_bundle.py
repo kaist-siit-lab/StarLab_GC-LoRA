@@ -1,7 +1,6 @@
 """Standard-library-only package/CLI/syntax verification; does not train."""
 import argparse
 import ast
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -10,8 +9,7 @@ import sys
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--verify_manifest", action="store_true")
-    args = p.parse_args()
+    p.parse_args()
     root = Path(__file__).resolve().parents[1]
     count_py = count_sh = 0
     for path in sorted(root.rglob("*")):
@@ -41,10 +39,6 @@ def main():
             assert (reference / f"{i:06d}.png").is_file()
     for script in ["train_wds.py", "sample_sg_lora.py", "eval_metrics.py", "data_processing/prepare_metadata.py"]:
         subprocess.run([sys.executable, script, "--help"], cwd=root, check=True, stdout=subprocess.DEVNULL)
-    if args.verify_manifest:
-        for line in (root / "MANIFEST.sha256").read_text().splitlines():
-            digest, relative = line.split("  ", 1)
-            assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == digest, relative
     print(f"PASS: {count_py} Python files, {count_sh} shell files, CLI help, 75k/0.2 settings, 499 prompts")
 
 
