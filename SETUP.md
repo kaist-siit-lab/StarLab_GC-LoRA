@@ -91,7 +91,7 @@ bash train.sh
 # GPU 8개: effective batch 4 × 8 × 8 = 256
 NPROC_PER_NODE=8 bash train.sh
 
-# 메모리를 줄이는 예: GPU당 microbatch 1, accumulation 32
+# 24GB GPU 등 메모리가 부족할 때: microbatch 1, accumulation 32 → effective batch 32 유지
 BATCH_SIZE=1 GRAD_ACCUM=32 bash train.sh
 ```
 
