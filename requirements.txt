@@ -14,4 +14,3 @@ numpy==1.26.4
 Pillow==10.4.0
 packaging==25.0
 tqdm==4.67.1
-wandb==0.19.11
