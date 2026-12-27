@@ -94,6 +94,9 @@ NPROC_PER_NODE=8 bash train.sh
 
 # 24GB GPU 등 메모리가 부족할 때: microbatch 1, accumulation 32 → effective batch 32 유지
 BATCH_SIZE=1 GRAD_ACCUM=32 bash train.sh
+
+# bf16 학습 (Ampere 이상 GPU, 예: A100, RTX 30/40 시리즈)
+CONFIG=configs/train_lora_bf16.json bash train.sh
 ```
 
 메모리 요구량은 GPU/소프트웨어에 따라 달라집니다. 위 배치는 실제 GPU 실행으로 검증한 수치가 아닙니다.
