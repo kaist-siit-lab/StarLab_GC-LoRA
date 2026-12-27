@@ -32,6 +32,15 @@ bash eval.sh
 코드 검사 범위는 [docs/VALIDATION.md](docs/VALIDATION.md)에 기록되어 있습니다.
 학습 목적 함수의 수식 설명은 [docs/METHOD.md](docs/METHOD.md)에 있습니다.
 
+## alpha별 샘플 생성
+
+같은 프롬프트를 alpha 0.8/0.5/0.25로 생성합니다. `ALPHAS`와 `N`(alpha당 프롬프트 수)으로 바꿀 수 있습니다.
+
+```bash
+bash scripts/sample_alphas.sh workdir/your-run/checkpoint-75000/ema_lora pickapic_test_unique_prompts.txt results/alphas
+```
+
+
 ## 구성
 
 | 경로 | 역할 |
