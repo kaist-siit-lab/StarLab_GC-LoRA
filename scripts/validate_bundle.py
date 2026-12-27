@@ -1,6 +1,5 @@
 """Standard-library-only package/CLI/syntax verification; does not train."""
 import argparse
-import ast
 import json
 from pathlib import Path
 import subprocess
