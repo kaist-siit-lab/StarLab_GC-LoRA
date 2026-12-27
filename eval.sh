@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  echo "Usage: [VAR=value ...] bash eval.sh"
+  echo "Env vars: CHECKPOINT ADAPTER_TYPE EVAL_DIR TRACK(all|coco|pickapic) CFG ALPHAS SAMPLE_BATCH METRIC_BATCH COCO_REF REQUIRED_STEP"
+  exit 0
+fi
 export PYTHONNOUSERSITE=1
 PYTHON_BIN="${PYTHON_BIN:-python}"
 CHECKPOINT="${CHECKPOINT:-workdir/sd15-sg-lora-r128-beta-alpha-p0.2-75k/checkpoint-75000}"
