@@ -37,6 +37,7 @@ bash eval.sh
 ```bash
 # 체크포인트/어댑터 선택
 CHECKPOINT=workdir/your-run/checkpoint-75000 ADAPTER_TYPE=unet_lora bash eval.sh
+REQUIRED_STEP=50000 CHECKPOINT=workdir/your-run/checkpoint-50000 bash eval.sh
 
 # 실행량 조절
 TRACK=pickapic ALPHAS='0.5' SAMPLE_BATCH=4 METRIC_BATCH=8 bash eval.sh
