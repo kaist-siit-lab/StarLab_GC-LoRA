@@ -6,7 +6,6 @@ optimizer updates. A short dataset never turns 75k into a one-epoch run.
 """
 import argparse
 import json
-import os
 from pathlib import Path
 
 
