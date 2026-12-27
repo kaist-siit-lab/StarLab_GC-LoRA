@@ -19,8 +19,8 @@ import json, sys
 from pathlib import Path
 checkpoint = Path(sys.argv[1])
 state = json.loads((checkpoint / 'training_state.json').read_text())
-if state['global_step'] != 75000:
-    raise SystemExit('eval.sh requires a genuine 75,000-update checkpoint')
+if state['global_step'] != int(sys.argv[3]):
+    raise SystemExit(f'eval.sh requires global_step == {sys.argv[3]}')
 adapter = checkpoint / sys.argv[2]
 for name in ['adapter_model.safetensors', 'adapter_config.json', 'sg_config.json']:
     if not (adapter / name).is_file(): raise SystemExit(f'Missing {adapter / name}')
