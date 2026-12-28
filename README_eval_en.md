@@ -75,7 +75,7 @@ The TensorFlow-based precision/recall and patch-FID from the previous code are n
 Because library versions and the generation seed policy have been cleaned up, we do not claim bit-identical results with past runs.
 
 Results are saved to `results/.../cfg7.5-alpha0.5/{coco,pickapic}/metrics.json`.
-After a full run, `summary.csv` is written. Missing metrics are not filled with 0.
+After a full run, `summary.csv` and a Markdown table with the same contents, `summary.md`, are written. Missing metrics are not filled with 0.
 Images are saved as `samples/000000.png`, and generation settings and the prompt list are saved in `generation.json`.
 `--resume_samples` resumes generating missing images only when the model weight hash and generation settings match.
 
