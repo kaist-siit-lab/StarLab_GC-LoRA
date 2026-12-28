@@ -28,6 +28,7 @@ bash eval.sh
 
 See [SETUP.md](SETUP.md) for installation, data, training, and resuming, and [README_eval_en.md](README_eval_en.md) for evaluation.
 The scope of code checks is recorded in [docs/VALIDATION.md](docs/VALIDATION.md).
+The training objective is explained in [docs/METHOD.md](docs/METHOD.md).
 
 ## Repository Structure
 
@@ -47,3 +48,7 @@ The scope of code checks is recorded in [docs/VALIDATION.md](docs/VALIDATION.md)
 
 Training data, SD1.5/GFT model weights, trained LoRAs, real COCO images,
 and evaluation model weights are not included in the repository. Installation/download scripts and evaluation prompts are included.
+
+## Acknowledgements
+
+This work was supported by Institute of Information & Communications Technology Planning & Evaluation (IITP) grant funded by the Korea government (MSIT) (RS-2024-00439020, Developing Sustainable, Real-Time Generative AI for Multimodal Interaction, SW Starlab).
